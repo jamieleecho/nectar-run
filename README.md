@@ -61,3 +61,19 @@ DynoSprite (C) 2013-2014 Richard Goedeken. The engine, build scripts and
 MAME harness are taken from the sibling `pinball` project, which took them
 from `space-bandits`. Game code, art, sound and music are original to this
 project.
+
+## CI and releases
+
+- **Build** (`.github/workflows/build.yml`, every push to `main` and every
+  pull request): checks that the committed assets match
+  `scripts/gen-assets.py`, builds both disk images, and plays five minutes in
+  headless MAME on each CPU. `scripts/check-playtest.py` then requires the
+  autopilot to have sipped, delivered, finished a day, been stung, lost a
+  game and started another. Disk images, screenshots and the state trace are
+  attached to the run.
+- **Bump and Tag Version** (run by hand from the Actions tab): bumps the
+  minor version in `package.json`, tags it, and starts *Make a New Release*.
+- **Make a New Release**: builds both disks from the tag and puts them on a
+  draft GitHub release with their assembler listings. A crash in the field
+  is a PC in an SWI dump, and only the listing from that exact build can name
+  the line.

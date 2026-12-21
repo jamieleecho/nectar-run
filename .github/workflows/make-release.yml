@@ -1,0 +1,52 @@
+name: Make a New Release
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-dsk-image:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cpu: ['6809', '6309']
+    container:
+      image: jamieleecho/coco-dev:0.85
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the ${{ matrix.cpu }} disk image
+        run: make all RELEASE=1 CPU=${{ matrix.cpu }}
+
+      # The listings map every address back to a source line, which is what
+      # turns the PC in an SWI register dump from the field into a cause.
+      # They are only valid for the exact build that made this disk.
+      - name: Bundle the ${{ matrix.cpu }} listings
+        run: tar czf build/NECT${{ matrix.cpu }}-listings.tgz -C build list
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.cpu }}-dsk-image
+          path: |
+            build/*.DSK
+            build/*-listings.tgz
+          retention-days: 1
+
+  upload-artifacts:
+    runs-on: ubuntu-latest
+    needs: [build-dsk-image]
+    steps:
+      - name: Download all workflow run artifacts
+        uses: actions/download-artifact@v4
+
+      - name: Get the tag
+        run: |
+          echo "RELEASE_TAG=${GITHUB_REF#refs/*/}" >> $GITHUB_ENV
+          echo "REPO_NAME=${GITHUB_REPOSITORY#*/}" >> $GITHUB_ENV
+
+      - name: Create a release
+        uses: ncipollo/release-action@v1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          artifacts: "./6809-dsk-image/*.DSK,./6309-dsk-image/*.DSK,./6809-dsk-image/*-listings.tgz,./6309-dsk-image/*-listings.tgz"
+          allowUpdates: true
+          draft: true
+          name: "${{ format('{0} {1}', env.REPO_NAME, env.RELEASE_TAG) }}"

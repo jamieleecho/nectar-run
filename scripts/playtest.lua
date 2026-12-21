@@ -115,7 +115,13 @@ local function tick()
 
   local g = GLOBALS
   local t = mem:read_u8(g + G_TICK)
-  if last.tick and t ~= last.tick then ticks = ticks + ((t - last.tick) % 256) end
+  -- Time the game from its first tick, not from when the bee stamped its
+  -- magic: that happens during level loading, and counting the load would
+  -- make a healthy game look slow for the first minute.
+  if last.tick and t ~= last.tick then
+    if tick_from == nil then tick_from = frames
+    else ticks = ticks + ((t - last.tick) % 256) end
+  end
   local state = mem:read_u8(g + G_STATE)
   local load = mem:read_u8(g + G_LOAD)
   local lives = mem:read_u8(g + G_LIVES)
@@ -160,7 +166,7 @@ local function tick()
       mem:read_u8(g + G_HIGH + 2), day, load, mem:read_u8(g + G_DELIV),
       mem:read_u8(g + G_INVULN), mem:read_u16(g + G_BEEX), mem:read_u16(g + G_BEEY),
       stats.sips, stats.deliveries, stats.stings, stats.overs))
-    print(string.format("  game ticks per second: %.1f", ticks * 60 / (frames - play_from)))
+    print(string.format("  game ticks per second: %.1f", ticks * 60 / math.max(1, frames - (tick_from or frames))))
   end
 end
 
