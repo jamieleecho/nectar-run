@@ -3,6 +3,14 @@ name: Bump and Tag Version
 on:
   workflow_dispatch:
 
+# New repositories hand GITHUB_TOKEN read-only access by default, and then the
+# bumper's `git push` of the version commit and tag is refused (git exits 128).
+# Asking here keeps the workflow working whatever the repository setting is.
+# actions: write is for the last step, which starts make-release.yml.
+permissions:
+  contents: write
+  actions: write
+
 jobs:
   bump:
     if: "!contains(github.event.head_commit.author.name, 'version-bumper')"

@@ -3,6 +3,11 @@ name: Make a New Release
 on:
   workflow_dispatch:
 
+# Creating the draft release needs write access, which new repositories do not
+# give GITHUB_TOKEN by default.
+permissions:
+  contents: write
+
 jobs:
   build-dsk-image:
     runs-on: ubuntu-latest
