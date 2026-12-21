@@ -1,0 +1,50 @@
+{
+  "Main": {
+    "Group": 2,
+    "Image": "02-wasp.png",
+    "Transparent": [
+      255,
+      0,
+      255
+    ],
+    "Palette": 1
+  },
+  "Sprites": [
+    {
+      "Name": "WaspRightUp",
+      "Location": [
+        9,
+        6
+      ],
+      "SinglePixelPosition": true,
+      "ChunkHint": 8
+    },
+    {
+      "Name": "WaspRightDown",
+      "Location": [
+        27,
+        6
+      ],
+      "SinglePixelPosition": true,
+      "ChunkHint": 8
+    },
+    {
+      "Name": "WaspLeftUp",
+      "Location": [
+        45,
+        6
+      ],
+      "SinglePixelPosition": true,
+      "ChunkHint": 8
+    },
+    {
+      "Name": "WaspLeftDown",
+      "Location": [
+        63,
+        6
+      ],
+      "SinglePixelPosition": true,
+      "ChunkHint": 8
+    }
+  ]
+}

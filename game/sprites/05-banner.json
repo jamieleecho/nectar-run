@@ -1,0 +1,41 @@
+{
+  "Main": {
+    "Group": 5,
+    "Image": "05-banner.png",
+    "Transparent": [
+      255,
+      0,
+      255
+    ],
+    "Palette": 1
+  },
+  "Sprites": [
+    {
+      "Name": "Banner0",
+      "Location": [
+        2,
+        2
+      ],
+      "SinglePixelPosition": false,
+      "ChunkHint": 8
+    },
+    {
+      "Name": "Banner1",
+      "Location": [
+        2,
+        24
+      ],
+      "SinglePixelPosition": false,
+      "ChunkHint": 8
+    },
+    {
+      "Name": "Banner2",
+      "Location": [
+        2,
+        46
+      ],
+      "SinglePixelPosition": false,
+      "ChunkHint": 8
+    }
+  ]
+}

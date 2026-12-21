@@ -1,0 +1,59 @@
+{
+  "Main": {
+    "Group": 1,
+    "Image": "01-bee.png",
+    "Transparent": [
+      255,
+      0,
+      255
+    ],
+    "Palette": 1
+  },
+  "Sprites": [
+    {
+      "Name": "BeeRightUp",
+      "Location": [
+        8,
+        6
+      ],
+      "SinglePixelPosition": true,
+      "ChunkHint": 8
+    },
+    {
+      "Name": "BeeRightDown",
+      "Location": [
+        24,
+        6
+      ],
+      "SinglePixelPosition": true,
+      "ChunkHint": 8
+    },
+    {
+      "Name": "BeeLeftUp",
+      "Location": [
+        40,
+        6
+      ],
+      "SinglePixelPosition": true,
+      "ChunkHint": 8
+    },
+    {
+      "Name": "BeeLeftDown",
+      "Location": [
+        56,
+        6
+      ],
+      "SinglePixelPosition": true,
+      "ChunkHint": 8
+    },
+    {
+      "Name": "BeeHurt",
+      "Location": [
+        72,
+        6
+      ],
+      "SinglePixelPosition": true,
+      "ChunkHint": 8
+    }
+  ]
+}

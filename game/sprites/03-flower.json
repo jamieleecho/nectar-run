@@ -1,0 +1,77 @@
+{
+  "Main": {
+    "Group": 3,
+    "Image": "03-flower.png",
+    "Transparent": [
+      255,
+      0,
+      255
+    ],
+    "Palette": 1
+  },
+  "Sprites": [
+    {
+      "Name": "Bud",
+      "Location": [
+        2,
+        2
+      ],
+      "SinglePixelPosition": false,
+      "ChunkHint": 8
+    },
+    {
+      "Name": "Bloom0",
+      "Location": [
+        18,
+        2
+      ],
+      "SinglePixelPosition": false,
+      "ChunkHint": 8
+    },
+    {
+      "Name": "Bloom1",
+      "Location": [
+        34,
+        2
+      ],
+      "SinglePixelPosition": false,
+      "ChunkHint": 8
+    },
+    {
+      "Name": "Bloom2",
+      "Location": [
+        50,
+        2
+      ],
+      "SinglePixelPosition": false,
+      "ChunkHint": 8
+    },
+    {
+      "Name": "Bloom3",
+      "Location": [
+        66,
+        2
+      ],
+      "SinglePixelPosition": false,
+      "ChunkHint": 8
+    },
+    {
+      "Name": "Bloom4",
+      "Location": [
+        82,
+        2
+      ],
+      "SinglePixelPosition": false,
+      "ChunkHint": 8
+    },
+    {
+      "Name": "Wilt",
+      "Location": [
+        98,
+        2
+      ],
+      "SinglePixelPosition": false,
+      "ChunkHint": 8
+    }
+  ]
+}
